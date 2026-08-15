@@ -1,0 +1,748 @@
+[8/15/2026 3:28 PM] Victor: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexRide - Go Anywhere</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0c0c0c;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :root {
+      --green: #06C167;
+      --dark: #0c0c0c;
+      --card: #161616;
+      --border: #2a2a2a;
+      --muted: #a0a0a0;
+    }
+
+    .navbar {
+      background-color: #000000;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #222;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-green {
+      background-color: var(--green);
+      color: #000;
+    }
+
+    .btn-green:hover {
+      background-color: #05a857;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #444;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: white;
+    }
+
+    .hero {
+      padding: 90px 6% 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      min-height: 90vh;
+      background: linear-gradient(to bottom, #0c0c0c, #111);
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: var(--green);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image img {
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    .section {
+      padding: 80px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .section-title span {
+      color: var(--green);
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 50px;
+      font-size: 17px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 35px 28px;
+      width: 290px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .step-card:hover {
+      border-color: var(--green);
+      transform: translateY(-5px);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--green);
+      color: #000;
+      font-weight: 800;
+      font-size: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .step-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+[8/15/2026 3:28 PM] Victor: .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--green);
+      transform: translateY(-5px);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .service-info {
+      padding: 20px;
+    }
+
+    .service-info h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .service-info p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .price-tag {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .feature-box .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .complaint-section {
+      background: #111;
+      border-radius: 16px;
+      padding: 50px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid #2a2a2a;
+    }
+
+    .complaint-section h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .complaint-section > p {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .complaint-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .stats {
+      background: #111;
+      padding: 55px 6%;
+      display: flex;
+      justify-content: center;
+      gap: 70px;
+      flex-wrap: wrap;
+      text-align: center;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+
+    .stat-item h2 {
+      font-size: 38px;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .stat-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-box {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px;
+    }
+
+    .about-box h2 {
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+
+    .about-box .date {
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    footer {
+      background: #000;
+      padding: 50px 6% 30px;
+      border-top: 1px solid #222;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+[8/15/2026 3:28 PM] Victor: .footer-col a {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid #222;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 60px;
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Apex<span>Ride</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#complaint">Support</a>
+      <a href="#about">About</a>
+      <a href="#services" class="btn btn-green" style="padding: 10px 20px;">Book a Ride</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Go anywhere<br>with <span>ApexRide</span></h1>
+      <p>
+        Request a ride in seconds. Reliable drivers, real-time tracking, 
+        and safe trips — anytime, anywhere in your city.
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-green">Book a Ride Now</a>
+        <a href="#how" class="btn btn-outline">See How It Works</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=700&q=80" alt="Car ride in the city">
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <h2 class="section-title">How <span>ApexRide</span> Works</h2>
+    <p class="section-sub">Get a ride in 3 simple steps</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Request</h3>
+        <p>Open the app or website, enter your pickup and destination, then request a ride.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Match</h3>
+        <p>We instantly match you with a nearby driver. See their details and estimated arrival.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>Ride</h3>
+        <p>Sit back and enjoy the trip. Pay easily in-app or with cash when you arrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" style="background: #0f0f0f;">
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <p class="section-sub">Choose the ride that fits your needs</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&q=80" alt="ApexRide Go">
+        <div class="service-info">
+          <h3>ApexRide Go</h3>
+          <p>Affordable everyday rides. Perfect for short trips around the city.</p>
+          <div class="price-tag">From ₦800</div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=80" alt="ApexRide Comfort">
+        <div class="service-info">
+          <h3>ApexRide Comfort</h3>
+          <p>Newer cars with extra space and top-rated drivers for a smoother ride.</p>
+          <div class="price-tag">From ₦1,500</div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&q=80" alt="ApexRide XL">
+        <div class="service-info">
+          <h3>ApexRide XL</h3>
+          <p>Bigger vehicles for groups of up to 6 people. Ideal for family trips.</p>
+          <div class="price-tag">From ₦2,500</div>
+        </div>
+      </div>
+[8/15/2026 3:28 PM] Victor: <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&q=80" alt="ApexRide Premium">
+        <div class="service-info">
+          <h3>ApexRide Premium</h3>
+          <p>Luxury vehicles and professional drivers for special occasions.</p>
+          <div class="price-tag">From ₦4,000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section">
+    <h2 class="section-title">Why Choose <span>ApexRide</span></h2>
+    <p class="section-sub">Safety, speed and reliability in every trip</p>
+
+    <div class="features">
+      <div class="feature-box">
+        <div class="icon">🛡️</div>
+        <h3>Safety First</h3>
+        <p>All drivers are verified. Real-time trip sharing and 24/7 support.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">⚡</div>
+        <h3>Fast Pickup</h3>
+        <p>Average wait time under 5 minutes in most city areas.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">💳</div>
+        <h3>Easy Payments</h3>
+        <p>Pay with card, bank transfer, or cash. Transparent pricing.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">📍</div>
+        <h3>Live Tracking</h3>
+        <p>Follow your driver’s location in real time until you arrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER COMPLAINTS -->
+  <section class="section" id="complaint" style="background: #0f0f0f;">
+    <div class="complaint-section">
+      <h2>Customer Complaints & Support</h2>
+      <p>Having an issue with a trip? Tell us what happened and we’ll help resolve it quickly.</p>
+
+      <form class="complaint-form" onsubmit="event.preventDefault(); alert('Thank you! Your complaint has been submitted. Our support team will contact you within 24 hours.'); this.reset();">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="e.g. 08012345678" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Trip ID (optional)</label>
+            <input type="text" placeholder="e.g. APX-2026-84921">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Type of Complaint</label>
+          <select required>
+            <option value="">Select an issue</option>
+            <option>Driver was late</option>
+            <option>Driver was rude</option>
+            <option>Wrong route / longer trip</option>
+            <option>Overcharged</option>
+            <option>Vehicle condition issue</option>
+            <option>Safety concern</option>
+            <option>Lost item</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Describe what happened</label>
+          <textarea placeholder="Please give as much detail as possible so we can help you better..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-green" style="width: 100%; padding: 15px; font-size: 16px;">
+          Submit Complaint
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <h2>50,000+</h2>
+      <p>Rides Completed</p>
+    </div>
+    <div class="stat-item">
+      <h2>4.9★</h2>
+      <p>Average Rating</p>
+    </div>
+    <div class="stat-item">
+      <h2>2,400+</h2>
+      <p>Active Drivers</p>
+    </div>
+    <div class="stat-item">
+      <h2>12</h2>
+      <p>Cities Covered</p>
+    </div>
+  </div>
+[8/15/2026 3:28 PM] Victor: <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="about-box">
+      <h2>About ApexRide</h2>
+      <p>
+        ApexRide is a modern ride-hailing platform built to make city transportation 
+        faster, safer and more affordable. We connect passengers with verified drivers 
+        in real time.
+      </p>
+      <p>
+        Our mission is simple: give every passenger a reliable ride and every driver 
+        a fair opportunity to earn.
+      </p>
+      <p class="date">
+        Website created in 2026 &nbsp;•&nbsp; © 2026 ApexRide Technologies
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>ApexRide</h4>
+        <a href="#services">Book a Ride</a>
+        <a href="#how">How it works</a>
+        <a href="#complaint">Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">ApexRide Go</a>
+        <a href="#services">Comfort</a>
+        <a href="#services">XL</a>
+        <a href="#services">Premium</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#complaint">File a Complaint</a>
+        <a href="#">Safety Center</a>
+        <a href="#">Lost & Found</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 ApexRide Technologies. All rights reserved. &nbsp;|&nbsp; Website launched 2026
+    </div>
+  </footer>
+
+</body>
+</html>
